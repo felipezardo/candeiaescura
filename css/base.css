@@ -1,0 +1,7 @@
+/* Variáveis de tema, reset e elementos base. */
+:root{--p:#e9dfc8;--i:#16110e;--g:#b08a45;--b:#a3322a;--bg:#0d0b0a;--m:#6b6150;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#ddd3bb}}
+:root[data-theme="dark"]{--p:#ddd3bb}
+*{box-sizing:border-box}html,body{min-height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2b2119,var(--bg) 62%) fixed;color:var(--p);font:19px/1.45 'Cormorant Garamond',Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}

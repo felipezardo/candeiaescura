@@ -1,0 +1,15 @@
+/* Cabeçalho, navegação, container e herói. */
+.top{display:flex;align-items:center;gap:20px;padding:12px 24px;border-bottom:1px solid #3a2f22;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;font-family:Cinzel,serif;letter-spacing:.45em;font-size:20px;line-height:1.1;color:var(--p);text-decoration:none}
+.brand svg{width:44px;height:44px;animation:fl 4s ease-in-out infinite}
+@keyframes fl{0%,100%{filter:drop-shadow(0 0 3px #b08a45)}45%{filter:drop-shadow(0 0 11px #e0b45f)}60%{filter:drop-shadow(0 0 5px #b08a45)}}
+nav{display:flex;gap:6px;margin-left:auto;align-items:center}
+nav a{font-family:Cinzel,serif;color:var(--p);text-decoration:none;padding:6px 14px;border-bottom:1px solid transparent;transition:.25s}
+nav a:hover,nav a.cur{border-color:var(--g);color:#f3d99a}
+.hq{width:24px;height:24px;border:1px solid var(--g);border-radius:50%;color:var(--g);font:600 14px Cinzel,serif;display:inline-grid;place-items:center;transition:.25s;vertical-align:middle;flex:none}
+.hq:hover{background:var(--g);color:var(--i);transform:rotate(12deg) scale(1.12)}
+main{padding:20px 14px 60px}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:400;margin:0}
+.wrap{max-width:1000px;margin:0 auto;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hero{text-align:center;padding:30px 0 22px}.hero h1{font-size:clamp(26px,5vw,44px);letter-spacing:.3em;margin-bottom:8px}.hero p{color:#b9ad92;max-width:560px;margin:0 auto}

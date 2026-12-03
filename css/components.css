@@ -1,0 +1,15 @@
+/* Componentes compartilhados: modal, dados, toast e acessibilidade. */
+.ov{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:16px;z-index:50;animation:fi .25s}.ov[hidden]{display:none}@keyframes fi{from{opacity:0}}
+.mod{background:var(--bg);color:var(--p);border:1px solid var(--g);border-radius:26px 4px 26px 4px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px 26px;box-shadow:0 0 50px #b08a4533;animation:rise .35s}
+.mod h2{font-size:23px;margin-bottom:10px;color:#f3d99a}.mod li{margin:6px 0}.mod .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:10px;margin:8px 0}.st b{min-width:24px;text-align:center;font-size:22px}.st button{width:28px;height:28px;border:1px solid var(--g);border-radius:50%;color:var(--g)}.st button:hover{background:var(--g);color:var(--i)}
+.dice{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;justify-content:center}
+.die{font-style:normal;font-size:62px;line-height:1;color:var(--p);animation:tm .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--n)*90ms)}
+.die.gl{color:var(--g);text-shadow:0 0 12px #e0b45f}.die.dim{opacity:.35}.die.k{text-shadow:0 0 14px #fff8}
+@keyframes tm{from{transform:rotate(-540deg) scale(.2);opacity:0}}
+.res{text-align:center;font-family:Cinzel,serif;font-size:26px;animation:rise .5s .6s both}.res.s6,.res.sc2{color:#f3d99a}.res.m{color:#d9a35c}.res.f{color:var(--b)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--g);color:var(--i);padding:8px 20px;border-radius:3px;font-family:Cinzel,serif;font-size:15px;opacity:0;pointer-events:none;transition:.35s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
+.shake{animation:sk .4s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cnote{color:var(--m);font-size:16px;font-style:italic}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}

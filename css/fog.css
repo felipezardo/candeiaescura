@@ -1,0 +1,9 @@
+/* Névoa de guerra (fog): camada sobre o mapa e barra do mestre. */
+#fcv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#fcv[hidden] { display: none; }
+.tok.fogged { display: none; }
+#ftb .btb { margin-top: 6px; }
+.btb .bl { font: 600 12px Cinzel, serif; color: var(--g); letter-spacing: 0.08em; text-transform: uppercase; }
+.btb .fv { display: inline-flex; align-items: center; gap: 6px; font: 14px Cinzel, serif; }
+.btb .fv input[type='range'] { width: 110px; }
+.btb .fv output { min-width: 2.2em; text-align: right; }

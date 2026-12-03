@@ -1,0 +1,15 @@
+{
+  "name": "candela-obscura-vtt",
+  "version": "1.0.0",
+  "description": "Fichas e mesa virtual (VTT) para Candela Obscura — uso pessoal.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "format": "npx prettier --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
