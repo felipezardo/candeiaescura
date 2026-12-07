@@ -4,17 +4,22 @@
 import { $, esc } from '../core/dom.js';
 import { AB2 } from '../data/abilities.js';
 import { BASE, D, SP } from '../data/rules.js';
-import { C } from '../sheet/state.js';
+import { C, S } from '../sheet/state.js';
 import { bMount } from './board/core.js';
 import { bTools } from './board/toolbar.js';
 import { USE_FB } from './firebase.js';
 import { rollH } from './rolls.js';
 import { stageH } from './scene.js';
+import { syncSheetDrawer } from './sheet-drawer.js';
 import { bc } from './session.js';
 import { LS, VT, linkOf, rooms } from './state.js';
 
 const live=()=>VT.role==='gm'||(VT.role==='player'&&VT.on);
-const connH=()=>VT.role==='off'?`<b style="font-family:Cinzel,serif">Entrar na sala</b><input id="vt-code" type="text" placeholder="Código" maxlength="8" value="${esc(VT.pre)}" style="max-width:110px;text-transform:uppercase"><input id="vt-name" type="text" placeholder="Seu nome" value="${esc(LS.getItem('co-name')||(C()&&C().name)||'')}"><button class="btn" data-vt="join">Conectar</button><span class="cnote">Mestre? <a href="#mestre" style="color:var(--g)">Crie a sala aqui</a>.</span>`
+/** Escolha da ficha que entra na sala (a atual vem marcada). */
+const charPickH=()=>S.chars.length
+  ?`<select id="vt-char" aria-label="Personagem">${S.chars.map(c=>`<option value="${esc(c.id)}"${c.id===S.cur?' selected':''}>${esc(c.name||'Sem nome')}${c.role?' · '+esc(c.role):''}</option>`).join('')}</select>`
+  :'<span class="cnote">Sem ficha: <a href="#inicio" style="color:var(--g)">crie uma</a> (opcional)</span>';
+const connH=()=>VT.role==='off'?`<b style="font-family:Cinzel,serif">Entrar na sala</b><input id="vt-code" type="text" placeholder="Código" maxlength="8" value="${esc(VT.pre)}" style="max-width:110px;text-transform:uppercase">${charPickH()}<input id="vt-name" type="text" placeholder="Seu nome" value="${esc(LS.getItem('co-name')||(C()&&C().name)||'')}"><button class="btn" data-vt="join">Conectar</button><span class="cnote">Mestre? <a href="#mestre" style="color:var(--g)">Crie a sala aqui</a>.</span>`
  :VT.role==='gm'?`<span>Você é o mestre da sala <b>${VT.code}</b> · ${VT.who.length} jogador(es) conectado(s)</span><a href="#mestre" style="color:var(--g)">Painel do mestre</a>`
  :VT.on?`<span>Conectado à sala <b>${VT.code}</b>${VT.fb&&VT.gmOn===false?' (mestre ausente por enquanto)':''}${VT.who.length?' · Na sala: '+VT.who.map(esc).join(', '):''}</span><button class="btn" data-vt="leave">Sair</button>`
  :`<span>Reconectando à sala <b>${VT.code}</b>… o mestre pode ter saído por um instante.</span><button class="btn" data-vt="leave">Sair</button>`;
@@ -24,7 +29,7 @@ const roomH=()=>{
  if(VT.role==='player')return `<h3>Sala</h3><p>Você está conectado como jogador. Saia da sala para criar uma nova.</p><button class="btn" data-vt="leave">Sair</button>`;
  const rs=rooms();
  return `<h3>Sala</h3><p>Crie uma sala e mande o link aos jogadores pelo Discord. Cada sala nova ganha um código diferente, e o link dela continua valendo para sempre.</p><button class="btn" data-vt="host">Criar sala nova</button>${rs.length?`<h3 style="margin-top:14px;font-size:18px">Minhas salas</h3>${rs.map(r=>`<div class="tr"><span><b>${r.code}</b> <small>${new Date(r.ts).toLocaleDateString('pt-BR')}</small></span><button class="btn" data-vt="reopen" data-id="${r.code}">Reabrir</button><button data-vt="delroom" data-id="${r.code}" aria-label="Apagar sala">×</button></div>`).join('')}`:''}${USE_FB?accH():''}`};
-export const refresh=()=>{const a=$('#vt-cena');if(a){a.classList.toggle('live',live());a.classList.toggle('warn',VT.role==='player'&&!VT.on)}const c=$('.conn'),r=$('#vt-room'),p=$('#vt-pl');if(c)c.innerHTML=connH();if(r)r.innerHTML=roomH();if(p)p.innerHTML=plAll();bTools()};
+export const refresh=()=>{const a=$('#vt-cena');if(a){a.classList.toggle('live',live());a.classList.toggle('warn',VT.role==='player'&&!VT.on)}const c=$('.conn'),r=$('#vt-room'),p=$('#vt-pl');if(c)c.innerHTML=connH();if(r)r.innerHTML=roomH();if(p)p.innerHTML=plAll();bTools();syncSheetDrawer()};
 export function who(){VT.who=Object.values(VT.pl).filter(p=>p.on).map(p=>p.name);bc({t:'who',n:VT.who});refresh()}
 const impH=()=>{if(!(VT.fb&&VT.local))return '';const n=VT.local.imgs.filter(i=>!VT.lib.imgs.some(x=>x.id===i.id)).length+VT.local.tracks.filter(t=>!VT.lib.tracks.some(x=>x.id===t.id)).length;return n?`<p><button class="btn" data-vt="libimp">Importar ${n} item(ns) guardado(s) neste navegador</button></p>`:''};
 const pwH=()=>`<p><button class="btn" data-vt="pwset">${VT.hasPw?'Alterar senha':'Definir senha'}</button>${VT.hasPw?' <button class="btn" data-vt="pwdel">Remover senha</button>':''}</p><p class="cnote">${VT.hasPw?'Com a senha, você acessa esta sala de outro aparelho (código e senha) para preparar imagens e sons.':'Defina uma senha para poder acessar esta sala de outro aparelho e preparar a mesa.'}</p>`;

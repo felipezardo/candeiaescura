@@ -1,0 +1,42 @@
+/* Painel "Minha ficha": fixo à direita no desktop, gaveta de baixo no celular. */
+:root { --fdw-w: min(520px, 42vw); }
+
+.fdw { position: fixed; z-index: 30; display: flex; flex-direction: column; background: var(--bg); color: var(--p);
+  border: 1px solid var(--g); box-shadow: 0 0 40px #000a; }
+.fdw[hidden], .fdw-launch[hidden] { display: none; }
+
+.fdw-h { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #3a2f22; flex: none; }
+.fdw-h select { flex: 1; min-width: 0; margin: 0; }
+.fdw-x { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--g); color: var(--p); flex: none; }
+.fdw-x:hover { background: var(--g); color: var(--i); }
+.fdw-last { flex: none; padding: 6px 14px; font-size: 14px; color: var(--m); border-bottom: 1px solid #3a2f22; }
+.fdw-b { flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 10px; }
+.fdw-empty { text-align: center; padding: 30px 10px; }
+
+/* A ficha, numa coluna só e sem a animação de entrada da página. */
+.fdw .sheet { animation: none; max-width: none; padding: 14px 14px 20px; border-radius: 14px 4px 14px 4px; }
+.fdw .cols, .fdw .hd, .fdw .spread { grid-template-columns: 1fr; }
+.fdw .hd label { text-align: left; }
+
+.fdw-launch { position: fixed; z-index: 30; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--g); color: var(--i); border: 0; border-radius: 999px; padding: 12px 20px;
+  font: 600 16px Cinzel, serif; box-shadow: 0 6px 24px #000a; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.fdw-launch:hover { filter: brightness(1.1); }
+
+/* Desktop: painel à direita; cabeçalho e conteúdo abrem espaço para ele. */
+@media (min-width: 941px) {
+  .fdw { top: 0; right: 0; bottom: 0; width: var(--fdw-w); border-width: 0 0 0 1px; animation: fdw-in 0.25s ease; }
+  main, .top { transition: padding 0.25s ease; }
+  body.fdw-open main { padding-right: calc(var(--fdw-w) + 14px); }
+  body.fdw-open .top { padding-right: calc(var(--fdw-w) + 14px); }
+}
+
+/* Celular: gaveta de baixo; a página ganha folga embaixo para o mapa continuar acessível rolando. */
+@media (max-width: 940px) {
+  .fdw { left: 0; right: 0; bottom: 0; height: 70vh; height: 70dvh; z-index: 45; border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); animation: fdw-up 0.25s ease; }
+  body.fdw-open main { padding-bottom: calc(70vh + 20px); padding-bottom: calc(70dvh + 20px); }
+}
+
+@keyframes fdw-in { from { transform: translateX(30px); opacity: 0; } }
+@keyframes fdw-up { from { transform: translateY(40px); opacity: 0; } }

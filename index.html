@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/sheet-extras.css">
 <link rel="stylesheet" href="css/vtt.css">
 <link rel="stylesheet" href="css/fog.css">
+<link rel="stylesheet" href="css/ficha-drawer.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="#inicio"><svg viewBox="0 0 48 48" fill="none" stroke="#e9dfc8"><circle cx="24" cy="24" r="21" stroke-width="1.5"/><circle cx="24" cy="24" r="14" stroke-width="3"/><circle cx="24" cy="24" r="6" stroke-width="2"/><circle cx="24" cy="24" r="2" fill="#e9dfc8"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5" stroke-width="1"/></svg><span>CANDELA<br>OBSCURA</span></a>
@@ -29,6 +30,14 @@
 <input type="file" id="vt-img" accept="image/*" multiple hidden>
 <input type="file" id="vt-aud" accept="audio/*" hidden>
 <div id="vt-mini" hidden><button class="mn" data-vt="min" aria-label="Minimizar ou expandir o player">–</button><span class="t"></span><input type="range" min="0" max="100" aria-label="Volume"><button class="mu" data-vt="mute"></button><button class="go" data-vt="unblock" hidden>Ativar música</button><div id="vt-yt"></div></div>
+
+<!-- Painel "Minha ficha" (jogador, sobre a cena) -->
+<button id="fdw-launch" class="fdw-launch" data-fdw="open" hidden>Minha ficha</button>
+<aside id="fdw" class="fdw" role="dialog" aria-label="Minha ficha" hidden>
+  <header class="fdw-h" id="fdw-h"></header>
+  <div class="fdw-last" id="fdw-last" aria-live="polite"></div>
+  <div class="fdw-b" id="fdw-body"></div>
+</aside>
 
 <!-- Bibliotecas externas (globais: firebase e Peer) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

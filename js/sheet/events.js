@@ -3,7 +3,7 @@
  */
 import { $ } from '../core/dom.js';
 import { closeM, help, openM } from '../core/modal.js';
-import { render } from '../core/router.js';
+import { refreshView, render } from '../core/router.js';
 import { toast } from '../core/toast.js';
 import { AB2 } from '../data/abilities.js';
 import { RL, fin, resetRoll, rollDice, rollUI, settle } from './dice.js';
@@ -40,9 +40,9 @@ export function initSheetEvents() {
       case'task':c.ks=[];c.eq=[];toast('Nova tarefa: equipamento e chaves limpos');break;
       case'roll':resetRoll({n:v.n,d:v.d,mot:0,x:0,gx:0,cx:0,res:null,burned:false});openM(rollUI());return;
       case'st':{const f=v.f,mx=f==='mot'?c.dr[RL.d].cur:f==='cx'?(S.circ.gd||0):9;RL[f]=Math.max(0,Math.min(mx,RL[f]+ +v.s));openM(rollUI());return}
-      case'go':{const x=c.dr[RL.d],r=c.ac[RL.n]||0,g=c.gold[RL.n]?1:0,sp0=Math.min(RL.mot,x.cur),cx=Math.min(RL.cx,S.circ.gd||0),n=r+sp0+RL.x+cx,gc=n>0?Math.min(n,g+RL.gx+cx):g+RL.gx+cx;x.cur-=sp0;S.circ.gd=(S.circ.gd||0)-cx;RL.res=rollDice(n,gc);settle(RL.res,c);RL.mot=0;RL.cx=0;RL.burned=false;save();render();openM(rollUI());return}
-      case'burn':{const x=c.dr[RL.d],k=x.r.slice(0,Math.floor(x.max/3)).indexOf(0);if(k<0)return toast('Sem resistência disponível em '+RL.d);x.r[k]=1;const g=c.gold[RL.n]?1:0;RL.res=rollDice(c.ac[RL.n]||0,g);settle(RL.res,c);RL.burned=true;save();render();openM(rollUI());return}
-      case'pick':fin(RL.res,v.v,c);save();render();openM(rollUI());return;
+      case'go':{const x=c.dr[RL.d],r=c.ac[RL.n]||0,g=c.gold[RL.n]?1:0,sp0=Math.min(RL.mot,x.cur),cx=Math.min(RL.cx,S.circ.gd||0),n=r+sp0+RL.x+cx,gc=n>0?Math.min(n,g+RL.gx+cx):g+RL.gx+cx;x.cur-=sp0;S.circ.gd=(S.circ.gd||0)-cx;RL.res=rollDice(n,gc);settle(RL.res,c);RL.mot=0;RL.cx=0;RL.burned=false;save();refreshView();openM(rollUI());return}
+      case'burn':{const x=c.dr[RL.d],k=x.r.slice(0,Math.floor(x.max/3)).indexOf(0);if(k<0)return toast('Sem resistência disponível em '+RL.d);x.r[k]=1;const g=c.gold[RL.n]?1:0;RL.res=rollDice(c.ac[RL.n]||0,g);settle(RL.res,c);RL.burned=true;save();refreshView();openM(rollUI());return}
+      case'pick':fin(RL.res,v.v,c);save();refreshView();openM(rollUI());return;
       case'repre':if(c.spec){applyPre(c,c.spec);toast('Valores iniciais de '+c.spec+' reaplicados')}else toast('Escolha uma especialidade primeiro');break;
       case'fin':c.done=true;break;
       case'reopen':c.done=false;break;
@@ -56,7 +56,7 @@ export function initSheetEvents() {
       case'ctask':S.circ.gd=3;toast('Dados dourados restaurados');break;
       default:return;
     }
-    save();render();
+    save();refreshView();
   });
   document.addEventListener('input',e=>{
     const t=e.target,k=t.dataset.k;
@@ -73,7 +73,7 @@ export function initSheetEvents() {
       const c=C(),v=t.value;
       if(k==='role'){c.role=v;c.spec='';c.ab={};c.ks=[];c.eq=[];c.heal=0;if(AB2[v])c.ab[AB2[v][0][0]]=true}
       else{(AB2[c.spec]||[]).forEach(([n])=>delete c.ab[n]);c.spec=v;c.ks=[];c.eq=[];c.heal=0;if(v){applyPre(c,v);c.ab[AB2[v][0][0]]=true;c.done=false;toast('Valores iniciais de '+v+' aplicados')}}
-      save();render();return;
+      save();refreshView();return;
     }
     if(t.type==='checkbox'){
       if(k.startsWith('eq.')&&t.checked){
@@ -91,7 +91,7 @@ export function initSheetEvents() {
       // Se mudou habilidade que tem sub-opção (O Grande Truque, Um Passo à Frente, Cuidados Médicos, Equipado) ou Treinamento de Energia no círculo, re-renderiza sem piscar
       const abName=k.startsWith('ab.')?k.slice(3):'';
       if(['O Grande Truque','Um Passo à Frente','Cuidados Médicos','Equipado','Treinamento de Energia'].includes(abName)){
-        render();
+        refreshView();
         return;
       }
       // Atualiza apenas o contador de equipamentos e o guia de criação sem destruir os checkboxes
@@ -105,7 +105,7 @@ export function initSheetEvents() {
     }
     sp(o,k,t.value);
     save();
-    if(t.dataset.num)render();
+    if(t.dataset.num)refreshView();
   });
   addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if((e.key==='Enter'||e.key===' ')&&e.target.id==='ptr'){e.preventDefault();$('#ptr-file').click()}});
 }

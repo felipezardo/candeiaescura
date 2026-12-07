@@ -18,12 +18,14 @@ import { initUploads } from './vtt/uploads.js';
 import { initZoom } from './vtt/zoom.js';
 import { initSplitter } from './vtt/splitter.js';
 import { initVtt } from './vtt/init.js';
+import { initSheetDrawer } from './vtt/sheet-drawer.js';
 
 registerPage('inicio', home);
 registerPage('circulo', circ);
 registerPage('ficha', () => (C() ? sheet(C()) : null));
 
 initRouter();
+initSheetDrawer();
 initSheetEvents();
 initPortrait();
 initImport();

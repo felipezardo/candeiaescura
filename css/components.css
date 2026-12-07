@@ -11,5 +11,7 @@
 #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--g);color:var(--i);padding:8px 20px;border-radius:3px;font-family:Cinzel,serif;font-size:15px;opacity:0;pointer-events:none;transition:.35s;z-index:99}#toast.on{opacity:1;transform:translate(-50%,0)}
 .shake{animation:sk .4s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .cnote{color:var(--m);font-size:16px;font-style:italic}
+/* Ícones SVG (js/core/icons.js) */
+.ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}

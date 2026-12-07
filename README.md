@@ -17,20 +17,31 @@ Hospedagem estática (GitHub Pages, Firebase Hosting etc.) funciona como antes: 
 ```
 index.html            esqueleto da página (sem JS nem CSS inline)
 css/                  estilos, na mesma ordem de cascata do original
-  base · layout · home · sheet · components · sheet-extras · vtt · fog
+  base · layout · home · sheet · components · sheet-extras · vtt · fog · ficha-drawer
 js/
   main.js             ponto de entrada: registra páginas e liga os eventos
   config/             firebase.js (credenciais do projeto) e constants.js
-  core/               dom, toast, modal e roteador por hash
+  core/               dom, toast, modal, roteador por hash e ícones SVG (icons.js)
   data/               regras, habilidades, fichas prontas e textos de ajuda
   sheet/              estado, telas, dados, eventos, retrato e importar/exportar
-  vtt/                sala (Firebase e P2P), cena, música, biblioteca, ações
+  vtt/                sala (Firebase e P2P), cena, música, biblioteca, ações,
+                      sheet-drawer (painel "Minha ficha" do jogador)
     board/            quadro da cena: traços, tokens, barra e interação
       fog/            névoa: geometry (pura), state, render, sync, controller, toolbar
 tests/                testes automatizados (node --test)
 ```
 
 Cada módulo tem um comentário no topo dizendo o que faz. Quem precisa de um módulo o importa explicitamente; nada depende de variáveis globais, exceto `firebase` e `Peer`, que vêm dos `<script>` de CDN.
+
+## Ficha dentro da cena (jogador)
+
+- **Ao entrar na sala**, o jogador escolhe com qual ficha entra (a atual vem marcada). Essa ficha é a que o mestre vê.
+- Conectado, o botão **Minha ficha** abre a ficha completa num painel, sem sair da cena:
+  - **desktop:** painel à direita; o mapa e as rolagens se ajustam e continuam visíveis;
+  - **celular:** gaveta que sobe de baixo; a página ganha folga para rolar até o mapa.
+- No topo do painel: trocar de personagem, **+ Nova** ficha e a **última rolagem** da mesa. As rolagens completas continuam na coluna **Rolagens**.
+- Mexer na ficha repinta só o painel; o mapa, o zoom e os tokens não são redesenhados.
+- **Esc** ou ✕ fecha o painel. Ele só existe na página Cena e para quem é jogador na sala.
 
 ## Névoa de guerra (fog)
 
